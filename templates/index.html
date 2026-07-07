@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customer Support Ticket Classification and Priority Prediction using NLP & Machine Learning</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🤖 Customer Support Ticket Classification and Priority Prediction using NLP & Machine Learning</h1>
+
+    <p class="subtitle">
+        Predict Ticket Category and Priority using Machine Learning
+    </p>
+
+    <form action="/predict" method="POST">
+
+        <label>Support Ticket</label>
+
+        <textarea
+            name="ticket"
+            rows="8"
+            placeholder="Example:
+
+Unable to login after password reset.
+
+The system keeps showing 'Access Denied'.
+
+Please resolve this issue as soon as possible."
+            required></textarea>
+
+        <button type="submit">
+            Predict Ticket
+        </button>
+
+    </form>
+
+    {% if category %}
+
+    <div class="result">
+
+        <h2>Prediction Result</h2>
+
+        <div class="card">
+
+            <h3>📂 Category</h3>
+
+            <p>{{ category }}</p>
+
+            <small>
+                Confidence :
+                {{ category_prob }} %
+            </small>
+
+        </div>
+
+        <div class="card">
+
+            <h3>🔥 Priority</h3>
+
+            <p>{{ priority }}</p>
+
+            <small>
+                Confidence :
+                {{ priority_prob }} %
+            </small>
+
+        </div>
+
+        <div class="card">
+
+            <h3>👥 Assigned Department</h3>
+
+            <p>{{ department }}</p>
+
+        </div>
+
+        <div class="card">
+
+            <h3>⏱ Recommended SLA</h3>
+
+            <p>{{ sla }}</p>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    <br>
+
+    <a class="history-btn"
+       href="/history">
+
+       View Prediction History
+
+    </a>
+
+</div>
+
+</body>
+
+</html>
